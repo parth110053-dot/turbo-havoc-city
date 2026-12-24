@@ -1,0 +1,1 @@
+{ "name": "Turbo Havoc City", "short_name": "Turbo Havoc", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#10213A", "theme_color": "#10213A", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
