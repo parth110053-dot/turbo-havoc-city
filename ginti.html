@@ -9,7 +9,8 @@ button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 16px
 .me{display:flex;gap:12px;align-items:flex-start;margin:28px 0 14px}.me input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#12B5AD}small{color:#C9D3E2;font-size:.9rem}#when{display:block;margin:10px 0 0}
 </style></head>
 <body><main><h1>Turbo Havoc City: itne log khele</h1><div class="big" id="people">…</div><p class="sub">log jinhone kam se kam ek race shuru ki</p>
-<dl><div><dt>Aaj khele</dt><dd id="today">…</dd></div><div><dt>Link khola</dt><dd id="open">…</dd></div><div><dt>Kul races</dt><dd id="races">…</dd></div><div><dt>Phone se khele</dt><dd id="phone">…</dd></div><div><dt>Doston ke saath khele</dt><dd id="friends">…</dd></div></dl>
+<dl><div><dt>Aaj khele</dt><dd id="today">…</dd></div><div><dt>Kul races</dt><dd id="races">…</dd></div><div><dt>Phone se khele</dt><dd id="phone">…</dd></div><div><dt>Doston ke saath khele</dt><dd id="friends">…</dd></div></dl>
+<h2>Log kahan tak pahunche</h2><dl><div><dt>1. Link dabaya <small>(25 Dec se gina)</small></dt><dd id="came">…</dd></div><div><dt>2. Game khul gaya</dt><dd id="open">…</dd></div><div><dt>3. Race shuru ki</dt><dd id="began">…</dd></div><div><dt>4. Race poori ki <small>(25 Dec se gina)</small></dt><dd id="done">…</dd></div></dl>
 <h2>Pichhle 7 din</h2><div id="days"></div>
 <label class="me"><input type="checkbox" id="mine"><span>Yeh mera apna phone ya PC hai, ise mat gino</span></label>
 <button id="again">Abhi ka number dekho</button><small id="when" role="status"></small></main>
@@ -20,8 +21,8 @@ const once = async (k) => { try { const r = await fetch(`${HOST}/get/${SPACE}/${
 const read = async (k) => { const v = await once(k); if (v !== null) return v; await new Promise((r) => setTimeout(r, 11000)); return once(k); };
 let busy = false;
 async function show() {
-  if (busy) return; busy = true; $('again').disabled = true; $('when').textContent = 'Dekh raha hoon…'; const names = ['people', 'open', 'races', 'phone', 'friends'], days = [0, 1, 2, 3, 4, 5, 6];
-  const v = await Promise.all([...names, ...days.map((n) => `day.${day(n)}`)].map(read)); names.forEach((n, i) => ($(n).textContent = say(v[i]))); const w = v.slice(5), top = Math.max(1, ...w); $('today').textContent = say(w[0]);
+  if (busy) return; busy = true; $('again').disabled = true; $('when').textContent = 'Dekh raha hoon…'; const names = ['people', 'open', 'races', 'phone', 'friends', 'came', 'done'], days = [0, 1, 2, 3, 4, 5, 6];
+  const v = await Promise.all([...names, ...days.map((n) => `day.${day(n)}`)].map(read)); names.forEach((n, i) => ($(n).textContent = say(v[i]))); $('began').textContent = say(v[0]); const w = v.slice(names.length), top = Math.max(1, ...w); $('today').textContent = say(w[0]);
   $('days').innerHTML = w.map((n, i) => `<div class="d"><span>${i ? new Date(`${day(i)}T00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : 'Aaj'}</span><i style="width:${(n ?? 0) / top * 100}%"></i><b>${say(n)}</b></div>`).join('');
   $('when').textContent = v.includes(null) ? 'Kuch number nahi aaye (?). Thodi der baad dobara dabao.' : `${new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })} tak ka number`; busy = false; $('again').disabled = false;
 }
